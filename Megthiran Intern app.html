@@ -1,0 +1,1033 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Megthiran Intern Companion</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    background: #111827;
+    color: white;
+    padding: 25px 18px;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 35px;
+    color: #60a5fa;
+}
+
+.nav-btn {
+    display: block;
+    width: 100%;
+    background: transparent;
+    color: #cbd5e1;
+    border: none;
+    text-align: left;
+    padding: 14px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: #2563eb;
+    color: white;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    padding: 25px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.topbar h1 {
+    font-size: 25px;
+}
+
+.profile {
+    background: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.04);
+    margin-bottom: 18px;
+}
+
+.stat h2 {
+    font-size: 29px;
+    margin-top: 12px;
+    color: #2563eb;
+}
+
+.stat p {
+    color: #64748b;
+}
+
+.section-title {
+    margin: 20px 0 15px;
+    font-size: 20px;
+}
+
+/* TASKS */
+
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 15px 0;
+}
+
+.task:last-child {
+    border: none;
+}
+
+.task h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.task p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.badge {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.completed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.progress {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+/* BUTTONS */
+
+button {
+    cursor: pointer;
+}
+
+.primary {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 7px;
+}
+
+.danger {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.success {
+    background: #16a34a;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+/* INPUTS */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    margin: 8px 0 15px;
+    outline: none;
+}
+
+textarea {
+    resize: vertical;
+}
+
+label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* PROJECTS */
+
+.project {
+    border-left: 4px solid #2563eb;
+    margin-bottom: 15px;
+}
+
+.project h3 {
+    margin-bottom: 10px;
+}
+
+.project p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* ANNOUNCEMENTS */
+
+.announcement {
+    border-left: 4px solid #f59e0b;
+}
+
+/* SEARCH */
+
+.search {
+    max-width: 350px;
+}
+
+/* MOBILE */
+
+@media(max-width: 900px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+
+    .app {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .logo {
+        margin-bottom: 12px;
+    }
+
+    .nav-container {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+    }
+
+    .nav-btn {
+        width: auto;
+        white-space: nowrap;
+        padding: 10px;
+        margin: 0;
+    }
+
+    .main {
+        padding: 16px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .task {
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        MEGTHIRAN
+        <br>
+        <small>Intern Companion</small>
+    </div>
+
+    <div class="nav-container">
+
+        <button class="nav-btn active"
+        onclick="showPage('dashboard',this)">
+        🏠 Dashboard
+        </button>
+
+        <button class="nav-btn"
+        onclick="showPage('tasks',this)">
+        📋 My Tasks
+        </button>
+
+        <button class="nav-btn"
+        onclick="showPage('projects',this)">
+        📁 Projects
+        </button>
+
+        <button class="nav-btn"
+        onclick="showPage('announcements',this)">
+        📢 Announcements
+        </button>
+
+        <button class="nav-btn"
+        onclick="showPage('mentor',this)">
+        👨‍🏫 Mentor Updates
+        </button>
+
+        <button class="nav-btn"
+        onclick="showPage('submissions',this)">
+        📤 Submissions
+        </button>
+
+    </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+<div class="topbar">
+
+    <div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <p>Welcome to your internship workspace!</p>
+    </div>
+
+    <div class="profile">
+        👤 Intern
+    </div>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="page active">
+
+    <div class="stats">
+
+        <div class="card stat">
+            <p>Total Tasks</p>
+            <h2 id="totalTasks">0</h2>
+        </div>
+
+        <div class="card stat">
+            <p>Completed</p>
+            <h2 id="completedTasks">0</h2>
+        </div>
+
+        <div class="card stat">
+            <p>Pending</p>
+            <h2 id="pendingTasks">0</h2>
+        </div>
+
+        <div class="card stat">
+            <p>Projects</p>
+            <h2 id="totalProjects">0</h2>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>My Internship Progress</h2>
+
+        <p id="progressText">0% Completed</p>
+
+        <div style="background:#e2e8f0;height:12px;
+        border-radius:20px;margin-top:15px;">
+
+            <div id="progressBar"
+            style="width:0%;height:12px;
+            background:#2563eb;border-radius:20px;">
+            </div>
+
+        </div>
+
+    </div>
+
+    <h2 class="section-title">Upcoming Tasks</h2>
+
+    <div class="card" id="dashboardTasks"></div>
+
+    <h2 class="section-title">Latest Announcements</h2>
+
+    <div class="card" id="dashboardAnnouncements"></div>
+
+</section>
+
+<!-- TASKS -->
+
+<section id="tasks" class="page">
+
+    <div class="card">
+
+        <h2>Add New Task</h2>
+
+        <form id="taskForm">
+
+            <label>Task Name</label>
+            <input id="taskName" required
+            placeholder="Enter task name">
+
+            <label>Description</label>
+            <textarea id="taskDescription"
+            placeholder="Task details"></textarea>
+
+            <label>Deadline</label>
+            <input type="date" id="taskDeadline" required>
+
+            <button class="primary" type="submit">
+                Add Task
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="card">
+
+        <h2>My Tasks</h2>
+
+        <input class="search" id="taskSearch"
+        placeholder="Search tasks...">
+
+        <div id="taskList"></div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects" class="page">
+
+    <div class="card">
+
+        <h2>Project Requirements</h2>
+
+        <div id="projectList"></div>
+
+    </div>
+
+</section>
+
+<!-- ANNOUNCEMENTS -->
+
+<section id="announcements" class="page">
+
+    <div class="card">
+
+        <h2>Company Announcements</h2>
+
+        <div id="announcementList"></div>
+
+    </div>
+
+</section>
+
+<!-- MENTOR -->
+
+<section id="mentor" class="page">
+
+    <div class="card">
+
+        <h2>Mentor Updates</h2>
+
+        <div id="mentorList"></div>
+
+    </div>
+
+</section>
+
+<!-- SUBMISSIONS -->
+
+<section id="submissions" class="page">
+
+    <div class="card">
+
+        <h2>Submit Your Work</h2>
+
+        <form id="submissionForm">
+
+            <label>Submission Title</label>
+            <input id="submissionTitle" required>
+
+            <label>Project</label>
+
+            <select id="submissionProject">
+                <option>Web Development</option>
+                <option>Mobile Application</option>
+                <option>API Integration</option>
+            </select>
+
+            <label>Submission Link</label>
+
+            <input id="submissionLink"
+            type="url"
+            placeholder="https://example.com"
+            required>
+
+            <button class="primary" type="submit">
+                Submit Work
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Submission History</h2>
+
+        <div id="submissionList"></div>
+
+    </div>
+
+</section>
+
+</main>
+
+</div>
+
+<script>
+
+// LOCAL STORAGE DATABASE
+
+const STORAGE_KEY = "megthiranInternApp";
+
+const initialData = {
+
+    tasks: [
+        {
+            id: 1,
+            name: "Complete HTML and CSS",
+            description: "Build a responsive website",
+            deadline: "2027-01-05",
+            completed: false
+        },
+        {
+            id: 2,
+            name: "Learn JavaScript",
+            description: "Practice JavaScript basics",
+            deadline: "2027-01-10",
+            completed: true
+        },
+        {
+            id: 3,
+            name: "Build API Project",
+            description: "Connect REST APIs",
+            deadline: "2027-01-15",
+            completed: false
+        }
+    ],
+
+    projects: [
+        {
+            name: "Web Development",
+            description: "Create responsive websites using HTML, CSS and JavaScript.",
+            status: "In Progress"
+        },
+        {
+            name: "Mobile Application",
+            description: "Develop a cross-platform mobile application.",
+            status: "Pending"
+        },
+        {
+            name: "API Integration",
+            description: "Connect APIs and handle real-time application data.",
+            status: "In Progress"
+        }
+    ],
+
+    announcements: [
+        {
+            title: "Internship Orientation",
+            text: "Welcome to the Megthiran Internship Program.",
+            date: "2026-12-18"
+        },
+        {
+            title: "Project Submission",
+            text: "Complete your assigned project before the deadline.",
+            date: "2026-12-20"
+        }
+    ],
+
+    mentors: [
+        {
+            name: "Project Mentor",
+            message: "Focus on clean code and responsive design."
+        },
+        {
+            name: "Technical Mentor",
+            message: "Test your application before submitting."
+        }
+    ],
+
+    submissions: []
+
+};
+
+function loadData() {
+
+    try {
+
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        return saved ? JSON.parse(saved) : initialData;
+
+    } catch (error) {
+
+        console.error("Data loading error:", error);
+
+        return initialData;
+
+    }
+
+}
+
+let data = loadData();
+
+function saveData() {
+
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(data)
+    );
+
+}
+
+// NAVIGATION
+
+function showPage(page, button) {
+
+    document.querySelectorAll(".page")
+    .forEach(item => item.classList.remove("active"));
+
+    document.getElementById(page)
+    .classList.add("active");
+
+    document.querySelectorAll(".nav-btn")
+    .forEach(item => item.classList.remove("active"));
+
+    button.classList.add("active");
+
+    const titles = {
+        dashboard: "Dashboard",
+        tasks: "My Tasks",
+        projects: "Projects",
+        announcements: "Announcements",
+        mentor: "Mentor Updates",
+        submissions: "Submissions"
+    };
+
+    document.getElementById("pageTitle").textContent =
+        titles[page];
+
+    renderAll();
+
+}
+
+// DASHBOARD
+
+function renderDashboard() {
+
+    const total = data.tasks.length;
+
+    const completed =
+        data.tasks.filter(t => t.completed).length;
+
+    const pending = total - completed;
+
+    const percentage = total
+        ? Math.round((completed / total) * 100)
+        : 0;
+
+    document.getElementById("totalTasks").textContent =
+        total;
+
+    document.getElementById("completedTasks").textContent =
+        completed;
+
+    document.getElementById("pendingTasks").textContent =
+        pending;
+
+    document.getElementById("totalProjects").textContent =
+        data.projects.length;
+
+    document.getElementById("progressText").textContent =
+        percentage + "% Completed";
+
+    document.getElementById("progressBar").style.width =
+        percentage + "%";
+
+    const upcoming = [...data.tasks]
+        .filter(t => !t.completed)
+        .sort((a,b) => a.deadline.localeCompare(b.deadline))
+        .slice(0,5);
+
+    document.getElementById("dashboardTasks").innerHTML =
+        upcoming.length
+        ? upcoming.map(t => `
+            <div class="task">
+                <div>
+                    <h3>${escapeHTML(t.name)}</h3>
+                    <p>Deadline: ${escapeHTML(t.deadline)}</p>
+                </div>
+                <span class="badge pending">Pending</span>
+            </div>
+        `).join("")
+        : "<p>No pending tasks.</p>";
+
+    document.getElementById("dashboardAnnouncements").innerHTML =
+        data.announcements.slice(0,3).map(a => `
+            <div class="task">
+                <div>
+                    <h3>${escapeHTML(a.title)}</h3>
+                    <p>${escapeHTML(a.text)}</p>
+                </div>
+            </div>
+        `).join("");
+
+}
+
+// TASK MANAGEMENT
+
+document.getElementById("taskForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const task = {
+
+        id: Date.now(),
+
+        name: document.getElementById("taskName").value.trim(),
+
+        description:
+            document.getElementById("taskDescription").value.trim(),
+
+        deadline:
+            document.getElementById("taskDeadline").value,
+
+        completed: false
+
+    };
+
+    if (!task.name || !task.deadline) return;
+
+    data.tasks.push(task);
+
+    saveData();
+
+    this.reset();
+
+    renderAll();
+
+    alert("New task added successfully!");
+
+});
+
+function renderTasks(search = "") {
+
+    const filtered = data.tasks.filter(task =>
+        task.name.toLowerCase().includes(search.toLowerCase())
+    );
+
+    document.getElementById("taskList").innerHTML =
+        filtered.length
+        ? filtered.map(task => `
+            <div class="task">
+                <div>
+                    <h3>${escapeHTML(task.name)}</h3>
+                    <p>${escapeHTML(task.description)}</p>
+                    <p>Deadline: ${escapeHTML(task.deadline)}</p>
+                    <span class="badge ${
+                        task.completed ? "completed" : "pending"
+                    }">
+                        ${task.completed ? "Completed" : "Pending"}
+                    </span>
+                </div>
+
+                <div>
+                    <button class="success"
+                    onclick="toggleTask(${task.id})">
+                        ${task.completed ? "Undo" : "Complete"}
+                    </button>
+
+                    <button class="danger"
+                    onclick="deleteTask(${task.id})">
+                        Delete
+                    </button>
+                </div>
+            </div>
+        `).join("")
+        : "<p>No tasks found.</p>";
+
+}
+
+function toggleTask(id) {
+
+    const task = data.tasks.find(t => t.id === id);
+
+    if (!task) return;
+
+    task.completed = !task.completed;
+
+    saveData();
+
+    renderAll();
+
+}
+
+function deleteTask(id) {
+
+    if (!confirm("Delete this task?")) return;
+
+    data.tasks = data.tasks.filter(t => t.id !== id);
+
+    saveData();
+
+    renderAll();
+
+}
+
+document.getElementById("taskSearch")
+.addEventListener("input", function() {
+
+    renderTasks(this.value);
+
+});
+
+// PROJECTS
+
+function renderProjects() {
+
+    document.getElementById("projectList").innerHTML =
+        data.projects.map(project => `
+            <div class="card project">
+                <h3>${escapeHTML(project.name)}</h3>
+                <p>${escapeHTML(project.description)}</p>
+                <br>
+                <span class="badge progress">
+                    ${escapeHTML(project.status)}
+                </span>
+            </div>
+        `).join("");
+
+}
+
+// ANNOUNCEMENTS
+
+function renderAnnouncements() {
+
+    document.getElementById("announcementList").innerHTML =
+        data.announcements.map(item => `
+            <div class="card announcement">
+                <h3>${escapeHTML(item.title)}</h3>
+                <p>${escapeHTML(item.text)}</p>
+                <br>
+                <small>${escapeHTML(item.date)}</small>
+            </div>
+        `).join("");
+
+}
+
+// MENTOR UPDATES
+
+function renderMentors() {
+
+    document.getElementById("mentorList").innerHTML =
+        data.mentors.map(mentor => `
+            <div class="card">
+                <h3>👨‍🏫 ${escapeHTML(mentor.name)}</h3>
+                <p>${escapeHTML(mentor.message)}</p>
+            </div>
+        `).join("");
+
+}
+
+// SUBMISSIONS
+
+document.getElementById("submissionForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const submission = {
+
+        id: Date.now(),
+
+        title:
+            document.getElementById("submissionTitle").value.trim(),
+
+        project:
+            document.getElementById("submissionProject").value,
+
+        link:
+            document.getElementById("submissionLink").value.trim(),
+
+        status: "Submitted",
+
+        date: new Date().toLocaleDateString()
+
+    };
+
+    data.submissions.unshift(submission);
+
+    saveData();
+
+    this.reset();
+
+    renderAll();
+
+    alert("Your work has been submitted!");
+
+});
+
+function renderSubmissions() {
+
+    document.getElementById("submissionList").innerHTML =
+        data.submissions.length
+        ? data.submissions.map(item => `
+            <div class="task">
+                <div>
+                    <h3>${escapeHTML(item.title)}</h3>
+                    <p>${escapeHTML(item.project)}</p>
+                    <p>${escapeHTML(item.date)}</p>
+                    <p>
+                        <a href="${escapeHTML(item.link)}"
+                        target="_blank" rel="noopener noreferrer">
+                            View Submission
+                        </a>
+                    </p>
+                </div>
+
+                <span class="badge completed">
+                    ${escapeHTML(item.status)}
+                </span>
+            </div>
+        `).join("")
+        : "<p>No submissions yet.</p>";
+
+}
+
+// SAFE HTML DISPLAY
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+
+}
+
+// REFRESH ALL SECTIONS
+
+function renderAll() {
+
+    renderDashboard();
+
+    renderTasks(
+        document.getElementById("taskSearch").value
+    );
+
+    renderProjects();
+
+    renderAnnouncements();
+
+    renderMentors();
+
+    renderSubmissions();
+
+}
+
+// INITIALIZE
+
+renderAll();
+
+</script>
+
+</body>
+</html>
